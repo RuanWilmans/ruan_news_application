@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Home | Sports News App</title>
+  <link rel="stylesheet" href="{% static 'css/news_style.css' %}">
+</head>
+<body>
+
+  <!-- =============================
+       NAVIGATION BAR
+       ============================= -->
+  <nav class="sports-nav">
+    <a href="/static" class="navbar-brand">Sports News App</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'logout' %}" class="nav-link">Logout</a>
+    {% else %}
+      <a href="{% url 'login' %}" class="nav-link">Login</a>
+      <a href="{% url 'register' %}" class="nav-link">Sign Up</a>
+    {% endif %}
+  </nav>
+
+  <!-- =============================
+       HERO SECTION
+       ============================= -->
+  <section class="hero-blue">
+    <h1>Welcome to the Sports News App</h1>
+    <p>
+      Get the latest verified articles written by journalists and approved by editors.
+      Stay updated with all your favorite publishers in one place.
+    </p>
+  </section>
+
+  <!-- =============================
+       ARTICLES SECTION
+       ============================= -->
+  <main class="container" style="padding: 40px;">
+    {% if articles %}
+      <div style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 24px;">
+        {% for article in articles %}
+          <div class="sport-card">
+            <div style="padding: 20px;">
+              <h4>{{ article.title }}</h4>
+              <p>{{ article.body|truncatewords:25 }}</p>
+              <p style="font-size: 0.85rem; color: #666;">
+                By {{ article.journalist.username }}
+                {% if article.publisher %}
+                  • <a href="{% url 'publisher_detail' article.publisher.id %}"
+                       style="color:#0b4fad; text-decoration:none;">
+                       {{ article.publisher.name }}
+                    </a>
+                {% endif %}
+              </p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p style="text-align:center; color:#777;">No articles available yet.</p>
+    {% endif %}
+  </main>
+
+  <!-- =============================
+       FOOTER
+       ============================= -->
+  <footer class="sports-footer">
+    <p>© 2025 Sports News Application</p>
+  </footer>
+
+</body>
+</html>

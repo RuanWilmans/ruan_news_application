@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Register | Sports News{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="card p-4 shadow-sm" style="max-width: 420px; width: 100%;">
+      <h2 class="mb-3 text-center">Create an account</h2>
+      <p class="text-muted small text-center mb-4">
+        Please choose what type of user you want to register as.
+        You can still read articles with any account.
+      </p>
+
+      <div class="d-grid gap-3 mb-3">
+        <a href="{% url 'register_reader' %}" class="btn btn-primary">
+          Register as Reader
+        </a>
+        <a href="{% url 'register_journalist' %}" class="btn btn-outline-primary">
+          Register as Journalist
+        </a>
+      </div>
+
+      <p class="text-center small mb-0">
+        Already have an account?
+        <a href="{% url 'login' %}">Log in here</a>.
+      </p>
+    </div>
+  </div>
+{% endblock %}

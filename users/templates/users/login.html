@@ -1,0 +1,114 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/news_style.css' %}">
+
+<!--
+registration/login.html
+-----------------------
+Styled login page for the Sports News App.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Sports News App</title>
+  <link rel="stylesheet" href="{% static 'css/news_style.css' %}">
+  <style>
+    .login-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 80vh;
+    }
+    .login-box {
+      background: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      width: 360px;
+      padding: 30px 40px;
+      text-align: center;
+    }
+    .login-box h2 {
+      color: #0b4fad;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .login-box form {
+      text-align: left;
+    }
+    .login-box label {
+      color: #0b4fad;
+      font-weight: 600;
+      margin-top: 8px;
+      display: block;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    .btn-blue {
+      background: #0b4fad;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn-blue:hover {
+      background: #0e60d4;
+    }
+    .signup-text {
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+    .signup-text a {
+      color: #0b4fad;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .signup-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="sports-nav">
+    <a href="/static" class="navbar-brand">Sports News App</a>
+  </nav>
+
+  <!-- Login Form -->
+  <section class="login-container">
+    <div class="login-box">
+      <h2>Welcome Back</h2>
+      <p style="margin-bottom:20px; color:#555;">
+        Log in to explore the latest sports coverage and insights.
+      </p>
+
+      <form method="post" action="{% url 'login' %}">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-blue">Log In</button>
+      </form>
+
+      <div class="signup-text">
+        Don’t have an account? <a href="{% url 'register' %}">Sign Up</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sports-footer">
+    © 2025 Sports News Application
+  </footer>
+
+</body>
+</html>
+
+
